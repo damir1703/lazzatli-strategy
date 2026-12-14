@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lazzatli — стратегия B2B и B2C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6EDE4; --surface:#FFFFFF; --alt:#EFE3D6; --rule:#E2D5C5;
+  --ink:#013324; --soft:#4F6257; --faint:#8A978E;
+  --orange:#FF4400; --orange-soft:#FFE3D6;
+  --green:#6FB23A; --green-soft:#E6F2D9; --green-deep:#3F7A1C;
+  --amber:#C98A00; --amber-soft:#FBEFD0;
+  --display:"Unbounded","Manrope",system-ui,sans-serif;
+  --text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.slide{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(56px,7vh,88px) clamp(20px,6vw,96px) clamp(64px,8vh,96px);position:relative;overflow:hidden}
+.slide>.in{width:100%;max-width:1180px;margin:0 auto}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6.2vw,84px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.3vw,44px);line-height:1.12;letter-spacing:-.015em;text-wrap:balance;margin-bottom:10px}
+.lead{font-size:clamp(16px,1.5vw,20px);color:var(--soft);max-width:62ch;margin-bottom:clamp(20px,3.5vh,36px);text-wrap:pretty}
+.lead b,.note b,li b{color:var(--ink)}
+.grid{display:grid;gap:clamp(16px,2.2vw,32px);align-items:start}
+.g2{grid-template-columns:1.25fr 1fr}.g2e{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--surface);border-radius:22px;padding:clamp(18px,2vw,28px);box-shadow:0 1px 2px rgba(1,51,36,.05),0 10px 30px rgba(1,51,36,.06)}
+.card h3{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--text);font-size:.32em;font-weight:700;color:var(--soft);letter-spacing:0;margin-left:6px}
+.kpi p{color:var(--soft);font-size:15px;margin-top:10px}
+.o{color:var(--orange)}.g{color:var(--green-deep)}
+.note{font-size:15px;color:var(--soft);margin-top:14px;max-width:70ch}
+ul.pts{list-style:none;display:grid;gap:12px}
+ul.pts li{padding-left:26px;position:relative;color:var(--soft);text-wrap:pretty}
+ul.pts li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:4px;background:var(--orange)}
+ul.pts.gr li::before{background:var(--green)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.win{font-weight:800;color:var(--green-deep)}
+.tw{overflow-x:auto}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--text);fill:var(--ink)}
+.lbl{font-size:13px;fill:var(--soft)}.val{font-size:14px;font-weight:800}.ax{font-size:12px;fill:var(--faint)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.pill{display:inline-block;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;background:var(--orange-soft);color:var(--orange)}
+.pill.gr{background:var(--green-soft);color:var(--green-deep)}
+.cover{background:var(--ink);color:#F6EDE4}
+.cover .eyebrow{color:#FF7A45}.cover .lead{color:#B9C7BE}
+.cover .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(28px,6vh,64px);font-size:14px;color:#9FB0A6}
+.cover .meta b{display:block;color:#F6EDE4;font-size:16px}
+.blob{position:absolute;right:-12vw;top:-18vh;width:62vw;height:62vw;max-width:900px;max-height:900px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FF4400 0,#FF4400 34%,transparent 35%),radial-gradient(circle at 60% 62%,#6FB23A 0,#6FB23A 46%,transparent 47%);opacity:.9;pointer-events:none}
+.verdict{background:var(--orange);color:#fff}
+.verdict .eyebrow{color:#FFD9C8}.verdict .lead{color:#FFE9DF}
+.verdict .card{background:rgba(255,255,255,.14);box-shadow:none;color:#fff}
+.verdict .card h3{color:#FFD9C8}.verdict .card p{color:#FFF1EA;font-size:15.5px}
+.horizon h3{color:var(--orange)}
+.horizon .when{font-family:var(--display);font-weight:800;font-size:26px;margin-bottom:12px}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:5;pointer-events:none}
+.bar{height:4px;background:rgba(1,51,36,.12)}.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .25s}
+.count{position:fixed;right:18px;bottom:14px;font-size:12.5px;font-weight:700;color:var(--faint);background:rgba(246,237,228,.85);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.brand{position:absolute;left:clamp(20px,6vw,96px);top:22px;font-family:var(--display);font-weight:800;font-size:15px;color:var(--orange);letter-spacing:-.01em}
+.cover .brand{color:#F6EDE4}.verdict .brand{color:#fff}
+@media (max-width:880px){
+  html{scroll-snap-type:none}
+  .g2,.g2e,.g3{grid-template-columns:1fr}
+  .slide{justify-content:flex-start}
+  body{font-size:16px}
+  th,td{padding:10px 8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media print{html{scroll-snap-type:none}.slide{min-height:auto;page-break-after:always}.hud,.count{display:none}}
+</style>
+</head>
+<body>
+
+<section class="slide cover"><div class="blob"></div><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Стратегия · декабрь 2026</div>
+  <h1>B2B или B2C:<br>куда вкладывать<br>время и деньги</h1>
+  <p class="lead" style="margin-top:22px">Все цифры по двум направлениям, юнит-экономика и решение на месяц, квартал и год.</p>
+  <div class="meta">
+    <div><b>6.10 — 12.12.2026</b>касса и продажи B2B, 10 недель</div>
+    <div><b>24.06 — 30.09.2026</b>активный период B2C</div>
+    <div><b>Источники</b>CRM Lazzatli, рекламный кабинет Meta</div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Главное</div>
+  <h2>Три вывода, на которых стоит вся презентация</h2>
+  <p class="lead">B2B считается без Ilm Markazi — это якорный клиент, который был с самого начала.</p>
+  <div class="grid g3">
+    <div class="card kpi"><h3>Бизнес сегодня</h3><div class="big">≈ 0</div><p>Итог за 10 недель при выручке 255 млн сум. Работаем в ноль, аренда в кассе не учтена.</p></div>
+    <div class="card kpi"><h3>Чистый B2B</h3><div class="big o">590<small>из 710</small></div><p>порций в неделю продаём при безубыточности 710. Не хватает 20%.</p></div>
+    <div class="card kpi"><h3>Главный рычаг</h3><div class="big o">56%</div><p>выручки уходит на продукты. Это дороже любого вопроса «B2B или B2C».</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Деньги · 6.10 — 12.12</div>
+  <h2>Куда уходят 255 млн сум выручки</h2>
+  <p class="lead">После продуктов, упаковки и доставки остаётся 34%. Зарплата и прочие расходы съедают этот остаток целиком.</p>
+  <div class="card"><div id="waterfall"></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>выручка и остаток</span><span><i style="background:var(--orange)"></i>переменные затраты</span><span><i style="background:var(--amber)"></i>постоянные затраты</span></div></div>
+  <p class="note">Млн сум, по кассе. Переводы между своими счетами (≈ 24 млн) из прихода и расхода исключены.</p>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Якорный клиент</div>
+  <h2>Ilm Markazi закрывает дыру, которую чистый B2B пока не закрыл</h2>
+  <div class="grid g2e" style="margin-top:18px">
+    <div class="card"><h3>Выручка B2B, млн сум</h3><div id="donut"></div></div>
+    <div>
+      <div class="card kpi" style="margin-bottom:18px"><h3>Без Ilm Markazi</h3><div class="big o">−15<small>млн сум</small></div><p>Столько чистый B2B недобрал до постоянных расходов за 10 недель.</p></div>
+      <ul class="pts">
+        <li><b>38 компаний</b> дали 199 млн сум, в среднем 5,2 млн на компанию.</li>
+        <li><b>Ilm Markazi — 22% выручки</b> при самой низкой цене порции: 30 000 сум.</li>
+        <li>Маржа с его порции — около 7 850 сум против 12 650 в среднем по остальным.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Юнит-экономика B2B · без Ilm Markazi</div>
+  <h2>Из 34 800 сум за порцию остаётся 12 650</h2>
+  <p class="lead">Больше половины цены — продукты. Для кейтеринга это высокая доля; каждые 5 п.п. снижения дают около 5,5 млн сум в месяц.</p>
+  <div class="card"><div id="unit"></div></div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card kpi"><h3>Порций за период</h3><div class="big">5 700</div><p>≈ 590 в неделю, около 100 в рабочий день</p></div>
+    <div class="card kpi"><h3>Средняя цена</h3><div class="big">34 800</div><p>сум за порцию; тарифы от 28 000 до 45 000</p></div>
+    <div class="card kpi"><h3>Маржа с порции</h3><div class="big g">36%</div><p>до зарплаты, прочих расходов и рекламы</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Безубыточность</div>
+  <h2>До нуля без якорного клиента не хватает 120 порций в неделю</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Порций в неделю, без Ilm Markazi</h3><div id="breakeven"></div></div>
+    <ul class="pts">
+      <li><b>Постоянные расходы — около 39 млн сум в месяц:</b> зарплата 55 млн за период, прочие 24 млн, реклама, коммуналка, налоги.</li>
+      <li><b>710 порций в неделю</b> покрывают их при текущей марже 12 650 сум.</li>
+      <li><b>900–1 000 порций</b> — цель на квартал: запас на аренду и доход собственников, которых в кассе сейчас нет.</li>
+      <li>Если снизить долю продуктов с 56% до 46%, безубыточность падает до ≈ 560 порций — то есть мы уже в плюсе.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Динамика</div>
+  <h2>С середины ноября выручка чистого B2B падает</h2>
+  <p class="lead">Пик — 28,9 млн сум за неделю с 16 ноября. Дальше три недели снижения подряд.</p>
+  <div class="card"><h3>Оплаты компаний по неделям, млн сум · без Ilm Markazi</h3><div id="weeks"></div></div>
+  <p class="note">Последняя неделя неполная (по 12.12). Реклама стояла с 15 по 20 ноября и снова стоит в декабре: в кабинете задолженность $50.</p>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Удержание и концентрация</div>
+  <h2>Половина компаний уходит после пробы, а пять клиентов дают 59% выручки</h2>
+  <div class="grid g2e" style="margin-top:18px">
+    <div class="card"><h3>20 компаний, начавших в октябре</h3><div id="cohort"></div></div>
+    <div class="card"><h3>Выручка без Ilm Markazi, 199 млн сум</h3><div id="conc"></div>
+      <p class="note">Один из пяти крупнейших (35,6 млн сум) не платит с 27 ноября. Если он ушёл — это минус шестая часть оборота.</p></div>
+  </div>
+  <p class="note">Сейчас активны 15 компаний (платили в последние две недели). Оценки блюд при этом растут: 3,68 в октябре → 4,18 в декабре.</p>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Реклама B2B · сентябрь — декабрь</div>
+  <h2>$472 рекламы привели 8 платящих компаний на 48,5 млн сум</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Воронка заявок с лид-формы</h3><div id="funnel"></div></div>
+    <div>
+      <div class="grid g2e" style="margin-bottom:18px">
+        <div class="card kpi"><h3>Цена компании</h3><div class="big">$59</div><p>≈ 860 тыс. сум</p></div>
+        <div class="card kpi"><h3>Маржа к расходу</h3><div class="big g">2,5×</div><p>17,5 млн против 6,9 млн</p></div>
+      </div>
+      <ul class="pts">
+        <li>Реклама окупается, но <b>94% выручки с неё дают 5 компаний из 8.</b></li>
+        <li>Почти все заявки приносит один ролик — «B2B uchun qisqa».</li>
+        <li>У 30 из 38 компаний источник в CRM не записан: откуда пришли три четверти выручки, по данным не видно.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Качество заявок</div>
+  <h2>Заявки «до 5 сотрудников» не дали ни одного клиента</h2>
+  <p class="lead">Это 63 заявки из 212 — почти треть времени менеджера на обзвон уходит впустую.</p>
+  <div class="card"><h3>Заявки и клиенты по размеру команды</h3><div id="sizes"></div>
+    <div class="legend"><span><i style="background:var(--rule)"></i>заявок</span><span><i style="background:var(--green)"></i>стали клиентами</span></div></div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">B2C · розница</div>
+  <h2>Розница живёт только пока идёт реклама</h2>
+  <p class="lead">После остановки рекламы в сентябре за три месяца пришло 3 заказа. Органического спроса нет.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Заказы и расход на рекламу по месяцам</h3><div id="b2c"></div>
+      <div class="legend"><span><i style="background:var(--orange)"></i>заказов</span><span><i style="background:var(--ink)"></i>реклама, $</span></div></div>
+    <div class="grid" style="gap:14px">
+      <div class="card kpi"><h3>Заказов / покупателей</h3><div class="big">135<small>/ 104</small></div><p>средний чек 113 тыс. сум, повторно заказали 26%</p></div>
+      <div class="card kpi"><h3>Реклама к выручке</h3><div class="big o">42%</div><p>$445 на 15,3 млн сум выручки за июль — сентябрь</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Юнит-экономика B2C</div>
+  <h2>Покупатель приносит столько же, сколько стоит его привлечь</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>На одного покупателя, тыс. сум</h3><div id="b2cunit"></div></div>
+    <ul class="pts">
+      <li><b>Выручка с покупателя — около 150 тыс. сум:</b> 1,3 заказа по 113 тыс.</li>
+      <li><b>Маржа до доставки — около 75 тыс.</b> после продуктов, упаковки и бесплатных комбо по акции.</li>
+      <li><b>Привлечение — около 78 тыс.</b> Остаток — ноль, и это ещё без курьера и без постоянных расходов.</li>
+      <li>Расходов по рознице в кассе нет, поэтому точнее посчитать нельзя. Картину это может только ухудшить.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Сравнение</div>
+  <h2>Одна компания приносит столько же, сколько 40 розничных покупателей</h2>
+  <div class="card tw" style="margin-top:18px"><table>
+    <thead><tr><th></th><th>B2B · без Ilm Markazi</th><th>B2C · розница</th></tr></thead>
+    <tbody>
+      <tr><td>Выручка с одного клиента</td><td class="win">5,2 млн сум за ≤ 10 недель</td><td>150 тыс. сум</td></tr>
+      <tr><td>Стоимость привлечения</td><td>860 тыс. сум</td><td>78 тыс. сум</td></tr>
+      <tr><td>Маржа к стоимости привлечения</td><td class="win">≈ 2,5×</td><td>≈ 1×</td></tr>
+      <tr><td>Спрос без рекламы</td><td class="win">есть: 30 компаний пришли не с рекламы</td><td>нет: 3 заказа за 3 месяца</td></tr>
+      <tr><td>Доставка</td><td class="win">одна точка, одно время</td><td>отдельная на каждый заказ</td></tr>
+      <tr><td>Кухня</td><td class="win">4 блюда в день, заказ известен заранее</td><td>30 позиций каталога, заказ в моменте</td></tr>
+      <tr><td>Объём в пике</td><td class="win">≈ 100 порций в день</td><td>≈ 3 заказа в день</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Реклама за 2026 год</div>
+  <h2>На розницу потрачено больше, чем на B2B — а отдача обратная</h2>
+  <div class="card" style="margin-top:18px"><h3>Расход по месяцам, $</h3><div id="ads"></div>
+    <div class="legend"><span><i style="background:var(--orange)"></i>B2C — $632 за год</span><span><i style="background:var(--green)"></i>B2B — $494 за год</span></div></div>
+  <p class="note">B2C: около 1 400 переписок в Direct и 27 заявок → 15 млн сум выручки. B2B: 221 заявка → 48,5 млн сум выручки от 8 компаний.</p>
+</div></section>
+
+<section class="slide verdict"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Решение</div>
+  <h1 style="font-size:clamp(30px,5vw,68px)">Фокус на B2B.<br>B2C-рекламу сейчас не возвращать.</h1>
+  <p class="lead" style="margin-top:20px">Розница не зарабатывает, усложняет кухню и доставку и заберёт время у направления, которое само ещё не вышло в плюс без якорного клиента.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Почему не оба сразу</h3><p>Команда одна. Каждый час на розничные заказы и переписку в Direct — это час, не потраченный на удержание компаний.</p></div>
+    <div class="card"><h3>Что важнее выбора</h3><p>Себестоимость 56% и уход половины компаний после пробы. Пока это не исправлено, любой рост продаж просто масштабирует ноль.</p></div>
+    <div class="card"><h3>Когда вернуться к B2C</h3><p>Когда B2B стабильно в плюсе без Ilm Markazi. Первый шаг — сотрудники компаний-клиентов: 78 человек уже в боте.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">План</div>
+  <h2>Месяц, квартал, год</h2>
+  <div class="grid g3 horizon" style="margin-top:18px">
+    <div class="card"><div class="when">Месяц</div>
+      <ul class="pts">
+        <li><b>Себестоимость:</b> техкарты, нормы порций, пересмотр закупок.</li>
+        <li><b>Вернуть ушедших:</b> начать с крупнейшего и с компаний от 30 порций.</li>
+        <li><b>Реклама без остановок:</b> закрыть долг, убрать из формы «до 5 сотрудников».</li>
+        <li><b>Учёт:</b> источник каждой компании, аренда, переводы между счетами — отдельно.</li>
+      </ul></div>
+    <div class="card"><div class="when">Квартал</div>
+      <ul class="pts">
+        <li><b>900–1 000 порций в неделю</b> без Ilm Markazi.</li>
+        <li><b>25–30 активных компаний,</b> из них 5–6 от 30 порций.</li>
+        <li><b>Доля одного клиента — не выше 15%.</b></li>
+        <li><b>Удержание:</b> понять, почему уходят после пробы, и закрыть эти причины.</li>
+      </ul></div>
+    <div class="card"><div class="when">Год</div>
+      <ul class="pts gr">
+        <li><b>B2B в устойчивом плюсе</b> без якорного клиента.</li>
+        <li><b>Проверка B2C через сотрудников клиентов:</b> заказы домой без расходов на рекламу.</li>
+        <li><b>Полноценный B2C —</b> только если проверка покажет повторные заказы.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="slide"><span class="brand">lazzatli</span><div class="in">
+  <div class="eyebrow">Границы анализа</div>
+  <h2>Чего в данных нет</h2>
+  <div class="grid g2e" style="margin-top:18px">
+    <ul class="pts">
+      <li><b>Аренды и дохода собственников</b> в кассе нет. С ними реальный итог ниже нуля.</li>
+      <li><b>Расходов по рознице</b> (курьеры, упаковка) отдельно нет — юнит-экономика B2C посчитана до доставки.</li>
+      <li><b>Источника у 30 компаний из 38</b> нет: они заведены в CRM вручную.</li>
+      <li><b>Продукты учтены по оплате,</b> а не по списанию: остатки на складе могут сдвигать себестоимость.</li>
+      <li><b>В прочих расходах 20,5 млн сум</b> без понятного назначения — их стоит расшифровать.</li>
+    </ul>
+    <div class="card"><h3>Как считали</h3>
+      <ul class="pts gr">
+        <li>Касса, компании, заявки и заказы — копия базы CRM от 14.12.2026.</li>
+        <li>Реклама — кабинет Meta, по $1 = 14 500 сум с учётом НДС (так выходит по кассе).</li>
+        <li>Порции — оплаты компаний, делённые на их цену порции.</li>
+        <li>Компании с рекламы — совпадение телефона заявки и компании.</li>
+        <li>B2C — с 24.06.2026, после обнуления базы; отменённые заказы исключены.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<div class="hud"><div class="bar"><i id="prog"></i></div></div><div class="count" id="count"></div>
+
+<script>
+const C={ink:"#013324",soft:"#4F6257",faint:"#8A978E",rule:"#E2D5C5",alt:"#EFE3D6",orange:"#FF4400",green:"#6FB23A",greenDeep:"#3F7A1C",amber:"#C98A00"};
+const fmt=n=>String(n).replace(".",",");
+const el=(id,svg)=>document.getElementById(id).innerHTML=svg;
+
+// вертикальные столбцы; series: [{v:[], color}], labels[]
+function bars(id,labels,series,o={}){
+  const W=o.W||1000,H=o.H||330,pt=34,pb=44,pl=8,pr=8,n=labels.length,gw=(W-pl-pr)/n;
+  const max=o.max||Math.max(...series.flatMap(s=>s.v));const ih=H-pt-pb;
+  const bw=Math.min(o.bw||56,(gw-14)/series.length);let s="";
+  labels.forEach((l,i)=>{
+    const cx=pl+gw*i+gw/2,tot=bw*series.length+(series.length-1)*4;
+    series.forEach((se,k)=>{const v=se.v[i];if(v==null)return;const h=Math.max(v>0?3:0,ih*v/max),x=cx-tot/2+k*(bw+4),y=pt+ih-h;
+      const col=(se.colors&&se.colors[i])||se.color;
+      s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="6" fill="${col}"/>`;
+      if(v>0||se.zero)s+=`<text class="val" x="${x+bw/2}" y="${y-8}" text-anchor="middle">${(se.pre||"")+fmt(v)}</text>`;});
+    s+=`<text class="lbl" x="${cx}" y="${H-16}" text-anchor="middle">${l}</text>`;});
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${pt+ih+.5}" y2="${pt+ih+.5}" stroke="${C.rule}"/>`;
+  if(o.line){const y=pt+ih-ih*o.line.v/max;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-dasharray="6 6"/><text class="val" x="${W-pr}" y="${y-8}" text-anchor="end">${o.line.t}</text>`;}
+  el(id,`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||""}">${s}</svg>`);}
+
+// водопад
+(function(){const st=[["Выручка",255.0,"t"],["Продукты",-143.0,"v"],["Упаковка",-13.5,"v"],["Доставка",-11.5,"v"],["Маржа",87.0,"t"],["Зарплата",-55.0,"f"],["Прочие",-24.2,"f"],["Реклама, налоги…",-7.9,"f"],["Итог",-0.1,"t"]];
+  const W=1000,H=360,pt=34,pb=46,n=st.length,gw=W/n,bw=Math.min(78,gw-18),ih=H-pt-pb,max=255;let run=0,s="";
+  st.forEach(([l,v,k],i)=>{let top,h;if(k==="t"){h=ih*Math.max(v,0)/max;top=pt+ih-h;run=Math.max(v,0);}else{const nx=run+v;top=pt+ih-ih*run/max;h=ih*(-v)/max;run=nx;}
+    const x=gw*i+(gw-bw)/2,col=k==="t"?C.ink:k==="v"?C.orange:C.amber;h=Math.max(h,3);
+    s+=`<rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="6" fill="${col}"/><text class="val" x="${x+bw/2}" y="${top-8}" text-anchor="middle">${l==="Итог"?"≈ 0":(v<0?"−":"")+fmt(Math.abs(v).toFixed(1))}</text><text class="lbl" x="${x+bw/2}" y="${H-16}" text-anchor="middle">${l}</text>`;
+    if(i<n-1&&k!=="t"||i===0||i===4){const y=pt+ih-ih*run/max;s+=`<line x1="${x+bw}" x2="${gw*(i+1)+(gw-bw)/2}" y1="${y}" y2="${y}" stroke="${C.faint}" stroke-dasharray="3 4"/>`;}});
+  s+=`<line x1="0" x2="${W}" y1="${pt+ih+.5}" y2="${pt+ih+.5}" stroke="${C.rule}"/>`;
+  el("waterfall",`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Водопад: выручка 255 млн сум, после переменных затрат 87, после постоянных около нуля">${s}</svg>`);})();
+
+// кольцо
+(function(){const r=92,c=2*Math.PI*r,a=.219;
+  el("donut",`<svg viewBox="0 0 460 260" role="img" aria-label="Ilm Markazi 55,8 млн сум, остальные 38 компаний 199,2 млн сум">
+  <g transform="translate(130 130) rotate(-90)"><circle r="${r}" fill="none" stroke="${C.green}" stroke-width="34"/><circle r="${r}" fill="none" stroke="${C.ink}" stroke-width="34" stroke-dasharray="${c*a-3} ${c}"/></g>
+  <text x="130" y="126" text-anchor="middle" style="font:800 34px var(--display)">255</text><text class="lbl" x="130" y="150" text-anchor="middle">млн сум</text>
+  <rect x="268" y="74" width="14" height="14" rx="4" fill="${C.green}"/><text class="val" x="292" y="87">199,2 — 38 компаний</text><text class="lbl" x="292" y="108">78% выручки</text>
+  <rect x="268" y="142" width="14" height="14" rx="4" fill="${C.ink}"/><text class="val" x="292" y="155">55,8 — Ilm Markazi</text><text class="lbl" x="292" y="176">22% выручки</text></svg>`);})();
+
+// состав цены порции
+(function(){const p=[["Продукты",18900,C.orange],["Упаковка",1800,"#FF8A5C"],["Доставка",1500,"#FFB899"],["Маржа",12650,C.green]],tot=34850,W=1000;let x=0,s="";
+  p.forEach(([l,v,col],i)=>{const w=W*v/tot;s+=`<rect x="${x}" y="46" width="${w-3}" height="64" rx="8" fill="${col}"/>`;
+    const tx=w<90?x+w/2:x+12,an=w<90?"middle":"start",up=w<90&&i%2;
+    s+=`<text class="val" x="${tx}" y="${up?132:34}" text-anchor="${an}">${v.toLocaleString("ru-RU")}</text><text class="lbl" x="${tx}" y="${up?150:(w<90?16:132)}" text-anchor="${an}">${l}${w>=90?" · "+Math.round(v/tot*100)+"%":""}</text>`;x+=w;});
+  el("unit",`<svg viewBox="0 0 ${W} 156" role="img" aria-label="Цена порции 34 800 сум: продукты 18 900, упаковка 1 800, доставка 1 500, маржа 12 650">${s}</svg>`);})();
+
+bars("breakeven",["Сейчас","Безубыточность","Цель на квартал"],[{v:[590,710,950],colors:[C.orange,C.ink,C.green]}],{W:560,H:330,bw:96,aria:"Порций в неделю: сейчас 590, безубыточность 710, цель 900–1000"});
+bars("weeks",["6.10","13.10","19.10","27.10","3.11","9.11","16.11","23.11","30.11","7.12"],[{v:[16.3,30.4,18.4,24.9,15.0,21.2,28.9,19.8,16.1,8.2],colors:[C.ink,C.ink,C.ink,C.ink,C.ink,C.ink,C.ink,C.orange,C.orange,"#FFB899"]}],{H:310,aria:"Оплаты компаний по неделям"});
+bars("sizes",["до 5","5–10","8–20","15–50","50+"],[{v:[63,73,36,22,18],color:C.rule},{v:[0,4,2,1,1],color:C.green,zero:true}],{H:320,max:80,bw:64,aria:"Заявки и клиенты по размеру команды"});
+bars("b2c",["июн","июл","авг","сен","окт","ноя","дек"],[{v:[16,88,16,12,1,1,1],color:C.orange},{v:[59,286,96,62,0,0,0],color:C.ink,pre:"$"}],{W:640,H:330,bw:34,aria:"Заказы B2C и расход на рекламу по месяцам"});
+bars("b2cunit",["Выручка","Маржа до доставки","Привлечение"],[{v:[150,75,78],colors:[C.ink,C.green,C.orange]}],{W:560,H:320,bw:96,aria:"На одного покупателя: выручка 150, маржа 75, привлечение 78 тыс. сум"});
+bars("ads",["мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],[{v:[54,25,48,59,286,96,62,0,0,0],color:C.orange},{v:[0,0,0,0,22,0,71,162,190,50],color:C.green}],{H:320,bw:34,aria:"Расход на рекламу по месяцам, B2C и B2B"});
+
+// горизонтальные полосы
+function hbars(id,rows,o={}){const W=o.W||520,rh=o.rh||58,max=o.max||Math.max(...rows.map(r=>r[1]));let s="";
+  rows.forEach(([l,v,col,t],i)=>{const y=i*rh,w=Math.max(4,(W-8)*v/max);
+    s+=`<text class="lbl" x="0" y="${y+16}">${l}</text><rect x="0" y="${y+24}" width="${w}" height="20" rx="6" fill="${col}"/><text class="val" x="${Math.min(w+10,W-4)}" y="${y+39}" ${w+10>W-60?'text-anchor="end" dx="-14" fill="#fff" style="fill:#fff"':''}>${t||fmt(v)}</text>`;});
+  el(id,`<svg viewBox="0 0 ${W} ${rows.length*rh}" role="img" aria-label="${o.aria||""}">${s}</svg>`);}
+hbars("cohort",[["Начали в октябре",20,C.ink,"20"],["Заплатили меньше 1 млн сум и ушли",9,C.orange,"9"],["Работали 3 недели и дольше",8,C.amber,"8"],["Платят в декабре",6,C.green,"6"]],{aria:"Когорта октября: 20 компаний, 9 ушли после пробы, 6 платят в декабре"});
+hbars("conc",[["5 крупнейших клиентов",117.5,C.orange,"117,5 млн · 59%"],["Остальные 33 компании",81.7,C.ink,"81,7 млн · 41%"]],{max:150,aria:"Пять крупнейших клиентов дают 59% выручки"});
+hbars("funnel",[["Заявок с формы",212,C.ink,"212"],["Отказ",186,C.soft,"186 · 88%"],["В работе",18,C.amber,"18"],["Платящие компании",8,C.green,"8 · 3,8%"]],{W:600,aria:"Воронка: 212 заявок, 186 отказов, 18 в работе, 8 платящих компаний"});
+
+// навигация
+const slides=[...document.querySelectorAll(".slide")],prog=document.getElementById("prog"),cnt=document.getElementById("count");let cur=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=slides.indexOf(e.target);prog.style.width=((cur+1)/slides.length*100)+"%";cnt.textContent=(cur+1)+" / "+slides.length;}}),{threshold:.5});
+slides.forEach(s=>io.observe(s));
+addEventListener("keydown",e=>{const d={ArrowDown:1,ArrowRight:1,PageDown:1," ":1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(!d)return;e.preventDefault();slides[Math.max(0,Math.min(slides.length-1,cur+d))].scrollIntoView();});
+</script>
+</body>
+</html>
